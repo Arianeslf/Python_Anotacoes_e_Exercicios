@@ -25,6 +25,7 @@ print("Peso: " + peso_usuario)
 print("=" * 20)
 
 print("Diferença entre as idades:")
+
 print("=" * 20)
 
 
