@@ -334,3 +334,156 @@ print(f"Idade: {pessoa.idade} anos")
 
 pessoa.correr(6)
 pessoa.comer("Salada de frutas")
+
+# Guarde esta diferença:
+# Código	                   O que faz
+# Pessoa(1.56, 23)	           Cria um objeto.
+# pessoa.correr(6)	           Executa um método do objeto.
+# self.distancia = distancia   Armazena a informação no objeto.
+# print(distancia)	           Exibe o parâmetro recebido.
+
+# Crie um programa que:
+# 1. Tenha uma variável global estoque com valor 50.
+# 2. Tenha uma função adicionar() que acrescente 10 produtos.
+# 3. Execute a função três vezes.
+# 4. Exiba o estoque final.
+
+estoque = 50
+
+def adicionar():
+    global estoque
+    estoque += 10
+    print(estoque)
+
+
+adicionar()
+adicionar()
+adicionar()
+
+print(estoque)
+
+# Crie uma classe chamada Produto que possua:
+# - Atributo nome.
+# - Atributo preco.
+# - Atributo estoque.
+# - Método apresentar() para exibir as informações.
+
+
+class Produto:
+
+    loja = "Mercado Araujo"
+    total_produtos = 0
+
+    def __init__(self, nome, preco, estoque):
+        self.nome = nome 
+        self.preco = preco
+        self.estoque = estoque
+        Produto.total_produtos += 1
+
+
+    def adicionar_estoque(self, quantidade):
+        if quantidade <= 0:
+            print("A quantidade deve ser maior que zero!")
+        else:
+            self.estoque += quantidade
+
+    def remover_estoque(self, quantidade):
+        if quantidade <= 0:
+            print("A remoção de quantidade deve ser maior que zero!")
+        elif quantidade <= self.estoque:
+            self.estoque -= quantidade
+        else:
+            print("Estoque Insuficiente!")
+
+    def valor_total(self):
+        return self.preco * self.estoque
+    
+    def apresentar(self):
+        resultado = self.valor_total()
+        print(f"A nossa loja tem {self.nome} custando por R$ {self.preco}")
+        print(f"Temos estoque de {self.estoque} unidades")
+        print(f"Valor total do estoque: R$ {resultado}")
+
+    @classmethod
+    def mostrar_total(cls):
+        print(f"tem {cls.total_produtos} produtos cadastrados na loja.")
+
+    @classmethod
+    def alterar_loja(cls, nome_loja):
+        cls.loja = nome_loja
+
+    @staticmethod
+    def validar_preco(preco):
+        if preco >= 0:
+            return True
+        else:
+            return False
+
+
+produto = Produto("Sabão em Pó", 12.35, 23)
+produto_1 = Produto("leite em po", 15.99, 33)
+produto_2 = Produto("Amendoin", 10.00, 23)
+
+produto.remover_estoque(6)
+produto.apresentar()
+produto_1.apresentar()
+produto_2.apresentar()
+
+Produto.alterar_loja("Mercado Menezes")
+print(f"Loja: {Produto.loja}")
+
+Produto.mostrar_total()
+
+
+
+print(Produto.validar_preco(12.35))
+print(Produto.validar_preco(-5))
+print(Produto.validar_preco(0))
+
+# Resumo dos três tipos de métodos
+
+# Tipo	                 Parâmetro	              Finalidade                           Seu exemplo
+# Instância             	self	           Acessar o objeto.	               adicionar_estoque()
+# Classe                     cls	            Acessar a classe.	                  alterar_loja()
+# Estático	          Nenhum obrigatório	  Realizar operações independentes.	      validar_preco()
+
+
+# Crie uma classe chamada ContaBancaria contendo:
+
+# Atributos:
+# - titular — público.
+# - __saldo — privado.
+# Métodos:
+# - consultar_saldo() — retorna o saldo.
+# - depositar(valor) — acrescenta dinheiro ao saldo, somente se o valor for maior que zero.
+# - sacar(valor) — retira dinheiro, verificando se o valor é positivo e se existe saldo suficiente.
+
+# class Produto:
+#     def __init__(self, nome, estoque):
+#         self.nome = nome
+#         self.__estoque = estoque
+
+#     def consultar_estoque(self):
+#         return self.__estoque
+
+
+# produto = Produto("Sabonete", 20)
+
+# print(produto.consultar_estoque())
+
+class ContaBancaria():
+    def __init__(self, titular, saldo):
+        self.titular = titular
+        self.__saldo = saldo
+
+    def consultar_saldo(self):
+        return self.__saldo
+    print("oi")
+
+
+conta_bancaria = ContaBancaria("Ana Beatriz", 600)
+
+conta_bancaria.consultar_saldo()
+# print(conta_bancaria.consultar_saldo())
+
+
